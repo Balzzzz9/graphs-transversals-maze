@@ -8,5 +8,5 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('graphs-transversals');
+  protected readonly title = signal('Maze Solver - BFS/DFS Visualizer');
 }

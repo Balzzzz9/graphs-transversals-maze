@@ -1,0 +1,86 @@
+<div class="container">
+  <div class="header">
+    <h2>Maze Solver</h2>
+    <p>Find the path from start (green) to end (red) using BFS or DFS</p>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <label>Algorithm:</label>
+      <select [(ngModel)]="algorithm" [disabled]="isRunning()">
+        <option value="bfs">Breadth-First Search (BFS)</option>
+        <option value="dfs">Depth-First Search (DFS)</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label>Maze Size:</label>
+      <select [(ngModel)]="rows" [disabled]="isRunning()">
+        <option [value]="15">Small (15x15)</option>
+        <option [value]="21">Medium (21x21)</option>
+        <option [value]="31">Large (31x31)</option>
+      </select>
+    </div>
+
+    <div class="control-buttons">
+      <button (click)="generateMaze()" [disabled]="isRunning()">
+        New Maze
+      </button>
+      <button (click)="startSolving()" [disabled]="isRunning()" class="primary">
+        Solve with {{ algorithm() === 'bfs' ? 'BFS' : 'DFS' }}
+      </button>
+      <button (click)="stopSolving()" [disabled]="!isRunning()" class="danger">
+        Stop
+      </button>
+      <button (click)="resetVisualization()" [disabled]="isRunning()">
+        Reset
+      </button>
+    </div>
+  </div>
+
+  <div class="maze-container">
+    <div class="maze">
+      @for (row of maze(); track $index; let rowIndex = $index) {
+        <div class="maze-row">
+          @for (cell of row; track $index) {
+            <div 
+              [attr.class]="getCellClass(cell)"
+              [style.width.px]="cellSize"
+              [style.height.px]="cellSize"
+            ></div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="legend">
+    <h3>Legend</h3>
+    <div class="legend-items">
+      <div class="legend-item">
+        <div class="legend-color start-cell"></div>
+        <span>Start</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color end-cell"></div>
+        <span>End</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color current-cell"></div>
+        <span>Current</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color visited-cell"></div>
+        <span>Visited</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color path-cell"></div>
+        <span>Solution Path</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color wall-cell"></div>
+        <span>Wall</span>
+      </div>
+    </div>
+  </div>
+</div>
